@@ -95,7 +95,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps): JSX.Elemen
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-start justify-center px-4 py-[6vh]"
+      className="fixed inset-0 z-[60] flex items-start justify-center px-4 py-[6dvh]"
       role="dialog"
       aria-modal="true"
       aria-label="Settings"
@@ -110,7 +110,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps): JSX.Elemen
         initial={{ opacity: 0, y: -8, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-        className="rn-panel relative flex max-h-[88vh] w-full max-w-[560px] flex-col overflow-hidden shadow-lg"
+        className="rn-panel relative flex max-h-[88dvh] w-full max-w-[560px] flex-col overflow-hidden shadow-lg"
       >
         <header className="flex items-center gap-2 border-b border-border px-5 py-3.5">
           <span className="text-sm font-semibold text-foreground">Settings</span>
@@ -371,6 +371,9 @@ export function SettingsModal({ open, onClose }: SettingsModalProps): JSX.Elemen
                 value={calUrl}
                 onChange={(e) => setCalUrl(e.target.value)}
                 placeholder="https://…/calendar.ics"
+                inputMode="url"
+                autoCapitalize="none"
+                autoCorrect="off"
                 spellCheck={false}
                 className="rn-field h-9 min-w-0 flex-1 rounded-md border border-border bg-surface px-2.5 text-sm text-foreground outline-none placeholder:text-subtle"
               />

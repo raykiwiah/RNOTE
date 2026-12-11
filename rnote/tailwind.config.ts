@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss';
+import plugin from 'tailwindcss/plugin';
 
 /**
  * RNOTE design system.
@@ -12,6 +13,9 @@ import type { Config } from 'tailwindcss';
  * This is why switching modes changes *only presentation* while functionality is identical.
  */
 const config: Config = {
+  // Touch screens fake :hover on tap and leave it stuck until the next tap elsewhere.
+  // This compiles every hover:/group-hover: into @media (hover: hover) and (pointer: fine).
+  future: { hoverOnlyWhenSupported: true },
   darkMode: ['class', '[data-theme="dark"]'],
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
@@ -95,7 +99,12 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // `pointer-coarse:` — styles for touch screens (same name as Tailwind v4's built-in variant).
+    plugin(({ addVariant }) => {
+      addVariant('pointer-coarse', '@media (pointer: coarse)');
+    }),
+  ],
 };
 
 export default config;

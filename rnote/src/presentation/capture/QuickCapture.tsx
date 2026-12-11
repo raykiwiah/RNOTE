@@ -53,7 +53,7 @@ export function QuickCapture({ open, onClose }: QuickCaptureProps): JSX.Element 
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[16vh]"
+      className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[16dvh]"
       role="dialog"
       aria-modal="true"
       aria-label="Quick capture"
@@ -90,6 +90,7 @@ export function QuickCapture({ open, onClose }: QuickCaptureProps): JSX.Element 
             }
           }}
           rows={3}
+          enterKeyHint="done"
           placeholder="What's on your mind? Press Enter to capture."
           className="w-full resize-none bg-transparent px-4 py-3 text-[15px] text-foreground outline-none placeholder:text-subtle"
         />

@@ -104,7 +104,8 @@ export function Home(): JSX.Element {
               if (e.key === 'Enter') void submitCapture();
             }}
             placeholder={t('home.capturePlaceholder')}
-            className="h-9 flex-1 bg-transparent text-[15px] text-foreground outline-none placeholder:text-subtle"
+            enterKeyHint="done"
+            className="h-9 min-w-0 flex-1 bg-transparent text-[15px] text-foreground outline-none placeholder:text-subtle"
           />
           <button
             type="button"

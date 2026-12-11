@@ -140,6 +140,7 @@ export function Onboarding(): JSX.Element {
             placeholder="Your name"
             autoFocus
             autoComplete="given-name"
+            enterKeyHint="next"
             className="rn-field block w-full rounded-xl border border-border bg-surface px-4 py-2.5 text-center text-[15px] text-foreground outline-none placeholder:text-subtle"
           />
         </motion.div>

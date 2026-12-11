@@ -50,7 +50,7 @@ export function AiConnectToast(): JSX.Element {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.96 }}
           transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-          className="fixed bottom-16 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2.5 rounded-full border border-border bg-surface px-4 py-2 text-sm shadow-lg"
+          className="fixed bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] left-1/2 z-50 flex -translate-x-1/2 items-center gap-2.5 rounded-full border border-border bg-surface px-4 py-2 text-sm shadow-lg"
         >
           {flash.kind === 'ok' ? (
             <Sparkles size={15} className="shrink-0 text-success" />

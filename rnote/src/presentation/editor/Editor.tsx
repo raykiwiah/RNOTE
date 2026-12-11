@@ -262,6 +262,11 @@ export function Editor({ initialContent, onChange, editable = true }: EditorProp
                   }
                 }}
                 placeholder="Paste or type a link…"
+                inputMode="url"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                enterKeyHint="done"
                 className="h-8 w-56 rounded-md bg-surface px-2 text-sm text-foreground outline-none ring-1 ring-border focus:ring-primary"
               />
               <button

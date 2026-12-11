@@ -280,7 +280,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps): JSX.Elem
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[12vh]"
+      className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[12dvh]"
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
@@ -306,11 +306,12 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps): JSX.Elem
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onKeyDown}
             placeholder={t('search.placeholder')}
+            enterKeyHint="search"
             className="h-12 flex-1 bg-transparent text-[15px] text-foreground outline-none placeholder:text-subtle"
           />
         </div>
 
-        <div ref={listRef} className="max-h-[52vh] overflow-y-auto p-2">
+        <div ref={listRef} className="max-h-[52dvh] overflow-y-auto p-2">
           {items.length === 0 ? (
             <div className="px-3 py-8 text-center text-sm text-muted-foreground">
               No results for “{query}”

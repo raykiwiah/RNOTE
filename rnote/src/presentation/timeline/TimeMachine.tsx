@@ -84,6 +84,7 @@ export function TimeMachine(): JSX.Element {
             onKeyDown={(e) => {
               if (e.key === 'Enter') void ask();
             }}
+            enterKeyHint="search"
             placeholder={
               aiEnabled
                 ? 'Ask your history — “What was I doing in July?” (Enter)'

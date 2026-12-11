@@ -103,6 +103,24 @@ function applyToDom(theme: ThemeName, mode: ModeName, skin: SkinName, variant: s
     root.removeAttribute('data-skin-variant');
     for (const key of VARIANT_TOKEN_KEYS) root.style.removeProperty(key);
   }
+  syncThemeColor();
+}
+
+/**
+ * Keep the phone's status bar and browser chrome the colour of the top of the app.
+ * index.html ships one theme-color per OS colour scheme for first paint; the in-app
+ * theme, mode or skin can differ from the OS, so every tag follows the real background.
+ */
+function syncThemeColor(): void {
+  try {
+    const bg = getComputedStyle(document.body).backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') return;
+    document
+      .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+      .forEach((meta) => meta.setAttribute('content', bg));
+  } catch {
+    /* No DOM (tests / SSR) — the static tags in index.html remain. */
+  }
 }
 
 const systemPrefersDark = (): boolean => {
