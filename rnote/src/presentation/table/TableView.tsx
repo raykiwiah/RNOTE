@@ -136,6 +136,7 @@ export function TableView({ content, onChange }: TableViewProps): JSX.Element {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={mode === 'table' ? 'Filter rows…' : 'Filter cards…'}
+            enterKeyHint="search"
             className="h-full w-full bg-transparent text-sm text-foreground outline-none placeholder:text-subtle"
           />
         </div>
@@ -274,7 +275,7 @@ export function TableView({ content, onChange }: TableViewProps): JSX.Element {
                     type="button"
                     aria-label="Delete row"
                     onClick={() => apply(removeRow(table, row.id))}
-                    className="flex h-6 w-6 items-center justify-center rounded text-subtle opacity-0 transition-opacity hover:bg-danger/10 hover:text-danger group-hover/row:opacity-100"
+                    className="flex h-6 w-6 items-center justify-center rounded text-subtle opacity-0 transition-opacity hover:bg-danger/10 hover:text-danger group-hover/row:opacity-100 pointer-coarse:opacity-100"
                   >
                     <Trash2 size={13} />
                   </button>
@@ -336,6 +337,7 @@ function Cell({
     return (
       <input
         type="number"
+        inputMode="decimal"
         value={value === null || value === undefined ? '' : String(value)}
         onChange={(e) => onChange(e.target.value === '' ? null : Number(e.target.value))}
         placeholder="—"

@@ -20,7 +20,7 @@ export function Topbar({ onOpenSearch, onToggleSidebar }: TopbarProps): JSX.Elem
   const toggleReading = useViewMode((s) => s.toggleReading);
 
   return (
-    <header className="flex h-11 shrink-0 items-center gap-2 border-b border-border bg-background/70 px-3 backdrop-blur">
+    <header className="flex h-[calc(2.75rem+env(safe-area-inset-top,0px))] shrink-0 items-center gap-2 border-b border-border bg-background/70 pl-[max(0.75rem,env(safe-area-inset-left,0px))] pr-[max(0.75rem,env(safe-area-inset-right,0px))] pt-[env(safe-area-inset-top,0px)] backdrop-blur">
       <IconButton label="Toggle sidebar" size="sm" onClick={onToggleSidebar}>
         <PanelLeft size={16} />
       </IconButton>

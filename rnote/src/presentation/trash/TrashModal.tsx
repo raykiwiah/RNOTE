@@ -46,7 +46,7 @@ export function TrashModal({ open, onClose }: TrashModalProps): JSX.Element | nu
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[12vh]"
+      className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[12dvh]"
       role="dialog"
       aria-modal="true"
       aria-label={t('trash.title')}
@@ -79,7 +79,7 @@ export function TrashModal({ open, onClose }: TrashModalProps): JSX.Element | nu
           </button>
         </header>
 
-        <div className="max-h-[52vh] overflow-y-auto p-2">
+        <div className="max-h-[52dvh] overflow-y-auto p-2">
           {archived.length === 0 ? (
             <div className="flex flex-col items-center gap-2 px-3 py-12 text-center">
               {odysseus ? (

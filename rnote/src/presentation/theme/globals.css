@@ -8,6 +8,9 @@
   }
 
   html {
+    /* No grey flash on tap: Button/IconButton already give their own :active press. */
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
     -webkit-text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -19,6 +22,33 @@
     font-feature-settings: 'cv11', 'ss01';
     font-variation-settings: normal;
     overscroll-behavior: none;
+  }
+
+  /* Controls fire on tap without the double-tap-zoom wait. */
+  button,
+  a,
+  summary,
+  label,
+  select,
+  input[type='checkbox'],
+  input[type='radio'],
+  [role='button'],
+  [role='tab'],
+  [role='menuitem'],
+  [role='option'] {
+    touch-action: manipulation;
+  }
+
+  /* A long press on a control shouldn't select its label or pop the callout.
+     Only controls: notes, titles and links in content stay selectable. */
+  button,
+  summary,
+  [role='button'],
+  [role='tab'],
+  [role='menuitem'] {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
   }
 
   /* Focus ring — accessible on controls (buttons, links, toggles). */
@@ -369,9 +399,11 @@
   cursor: pointer;
   border-radius: 4px;
 }
-.rn-editor .ProseMirror [data-type='details'] > button:hover {
-  background: hsl(var(--surface-hover));
-  color: hsl(var(--foreground));
+@media (hover: hover) and (pointer: fine) {
+  .rn-editor .ProseMirror [data-type='details'] > button:hover {
+    background: hsl(var(--surface-hover));
+    color: hsl(var(--foreground));
+  }
 }
 .rn-editor .ProseMirror [data-type='details'] > button::before {
   content: '';
@@ -419,5 +451,17 @@
   }
   100% {
     background-position: 0% 50%;
+  }
+}
+
+/* ── Touch screens: no zoom into small fields ───────────────────────────────
+   iOS Safari zooms the whole page when focus lands on a field under 16px and
+   doesn't zoom back out. On touch screens, lift the small text fields to 16px
+   (the editor body and page title are already 16px+). Never fix this with
+   maximum-scale=1 — that blocks pinch-zoom for everyone.
+   :is() + the size class out-specifies the plain .text-* utility. */
+@media (pointer: coarse) {
+  :is(input, textarea, select):is(.text-xs, .text-sm, .text-\[11px\], .text-\[15px\]) {
+    font-size: 16px;
   }
 }

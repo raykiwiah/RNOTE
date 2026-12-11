@@ -26,7 +26,7 @@ export function TemplatePicker({ open, onClose }: TemplatePickerProps): JSX.Elem
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[10vh]"
+      className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[10dvh]"
       role="dialog"
       aria-modal="true"
       aria-label="Choose a template"
@@ -55,7 +55,7 @@ export function TemplatePicker({ open, onClose }: TemplatePickerProps): JSX.Elem
           </button>
         </header>
 
-        <div className="grid max-h-[60vh] grid-cols-1 gap-2 overflow-y-auto p-3 sm:grid-cols-2">
+        <div className="grid max-h-[60dvh] grid-cols-1 gap-2 overflow-y-auto p-3 sm:grid-cols-2">
           {TEMPLATES.map((template) => (
             <button
               key={template.id}

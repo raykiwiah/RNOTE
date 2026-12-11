@@ -107,6 +107,8 @@ function ApiKeyMethod(): JSX.Element {
           value={s.model}
           onChange={(e) => s.setModel(e.target.value)}
           placeholder={DEFAULT_MODELS[s.provider]}
+          autoCapitalize="none"
+          autoCorrect="off"
           spellCheck={false}
           className="h-9 w-full rounded-md border border-border bg-surface px-2.5 text-sm text-foreground outline-none focus:border-border-strong"
         />
@@ -120,6 +122,8 @@ function ApiKeyMethod(): JSX.Element {
             onChange={(e) => s.setApiKey(e.target.value)}
             placeholder="Paste your key…"
             autoComplete="off"
+            autoCapitalize="none"
+            autoCorrect="off"
             spellCheck={false}
             className="h-9 min-w-0 flex-1 rounded-md border border-border bg-surface px-2.5 font-mono text-sm text-foreground outline-none focus:border-border-strong"
           />

@@ -45,7 +45,7 @@ export function VariantRoster(): JSX.Element | null {
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[8vh]"
+      className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[8dvh]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="rnote-roster-title"
@@ -60,7 +60,7 @@ export function VariantRoster(): JSX.Element | null {
         initial={{ opacity: 0, y: -8, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-        className="rn-panel relative flex max-h-[84vh] w-full max-w-[640px] flex-col overflow-hidden shadow-lg"
+        className="rn-panel relative flex max-h-[84dvh] w-full max-w-[640px] flex-col overflow-hidden shadow-lg"
       >
         <header className="flex items-center gap-2.5 border-b border-border px-5 py-4">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-glow">

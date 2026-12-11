@@ -182,9 +182,9 @@ export function AppShell(): JSX.Element {
           />
           <motion.div
             initial={false}
-            animate={{ x: !immersive && sidebarOpen ? 0 : -300 }}
+            animate={{ x: !immersive && sidebarOpen ? '0%' : '-110%' }}
             transition={{ type: 'tween', duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-y-0 left-0 z-40 shadow-lg"
+            className="fixed inset-y-0 left-0 z-40 flex bg-surface pb-[env(safe-area-inset-bottom,0px)] pl-[env(safe-area-inset-left,0px)] pt-[env(safe-area-inset-top,0px)] shadow-lg"
             style={{ pointerEvents: !immersive && sidebarOpen ? 'auto' : 'none' }}
             aria-hidden={!(!immersive && sidebarOpen)}
           >
@@ -237,7 +237,7 @@ export function AppShell(): JSX.Element {
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            className="rn-panel fixed right-4 top-4 z-30 flex items-center gap-0.5 p-1 shadow-sm"
+            className="rn-panel fixed right-[max(1rem,env(safe-area-inset-right,0px))] top-[max(1rem,env(safe-area-inset-top,0px))] z-30 flex items-center gap-0.5 p-1 shadow-sm"
           >
             <IconButton
               label={reading ? 'Exit reading mode' : 'Reading mode'}
@@ -266,7 +266,7 @@ export function AppShell(): JSX.Element {
           whileHover={{ scale: 1.1, rotate: 6 }}
           whileTap={{ scale: 0.9 }}
           transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-          className="fixed bottom-5 right-5 z-30 hidden h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-lg md:flex"
+          className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] right-[max(1.25rem,env(safe-area-inset-right,0px))] z-30 hidden h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-lg md:flex"
         >
           <Zap size={20} />
         </motion.button>

@@ -126,7 +126,7 @@ function GalleryCard({
             type="button"
             aria-label="Delete card"
             onClick={onDelete}
-            className="flex h-5 w-5 shrink-0 items-center justify-center rounded text-subtle opacity-0 transition-opacity hover:bg-danger/10 hover:text-danger group-hover/gcard:opacity-100"
+            className="flex h-5 w-5 shrink-0 items-center justify-center rounded text-subtle opacity-0 transition-opacity hover:bg-danger/10 hover:text-danger group-hover/gcard:opacity-100 pointer-coarse:opacity-100"
           >
             <Trash2 size={12} />
           </button>
