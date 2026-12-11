@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light" data-mode="millennial" data-skin="default">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <!--
       Content Security Policy — defense-in-depth against XSS. script-src is 'self'
       plus the hash of the tiny inline theme-boot script below (no 'unsafe-inline'
@@ -23,7 +23,10 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <meta name="theme-color" content="#6d28d9" />
+    <!-- Status bar / browser chrome match the top of the app (the --background token).
+         These cover first paint; preferences.ts keeps them in step with the in-app theme. -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcfcfd" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121217" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="RNOTE" />
     <meta property="og:title" content="RNOTE — Personal Life OS" />
@@ -65,11 +68,11 @@
         }
       })();
     </script>
-    <script type="module" crossorigin src="./assets/index-5589yuMd.js"></script>
+    <script type="module" crossorigin src="./assets/index-wNyjVRrN.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/motion-DouZuYm_.js">
     <link rel="modulepreload" crossorigin href="./assets/editor-Cdktr55M.js">
     <link rel="modulepreload" crossorigin href="./assets/search-DRgB6vjL.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DxQciKoh.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-AjhsInFa.css">
   <script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
   <body>
     <div id="root"></div>
